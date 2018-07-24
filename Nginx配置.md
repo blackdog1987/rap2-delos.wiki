@@ -13,7 +13,8 @@
 
 ##Nginx
 
-`user root;
+`
+        user root;
 	worker_processes 4;
 	events {
 		worker_connections 1024;
