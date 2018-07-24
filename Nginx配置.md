@@ -56,6 +56,7 @@
 				index	index.html	index.htm;
 			}
 
+                        #404
 			location	@router {
 				rewrite ^.*$	/index.html	last;
 			}
