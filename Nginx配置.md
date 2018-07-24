@@ -2,18 +2,16 @@
 假设我们有两台静态服务器，10.10.10.1，10.10.10.2，一套k8s集群，loadbalance暴露地址10.10.20.1:8080，一台nginx，10.10.10.10。
 
 ## Dolores配置
-`
-	module.exports = {
+`module.exports = {
 	  serve: 'http://10.10.10.10:38080',
 	  keys: ['some secret hurr'],
 	  session: {
 	    key: 'koa:sess'
 	  }
-	}
-`
+	}`
+
 ##Nginx
-`
-	user root;
+`user root;
 	worker_processes 4;
 	events {
 		worker_connections 1024;
@@ -73,5 +71,4 @@
 				proxy_pass	http://10.10.20.1:8080/;
 			}
 		}
-	}
-`
+	}`
