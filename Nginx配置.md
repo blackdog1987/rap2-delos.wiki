@@ -52,7 +52,7 @@
 				proxy_set_header	X-Real-IP	$remote_addr;
 				root	/var/www/html;
 				# 404
-				try_files	$uri	$uri	@routerl
+				try_files	$uri	$uri	@router;
 				index	index.html	index.htm;
 			}
 
