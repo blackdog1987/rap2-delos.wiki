@@ -18,5 +18,16 @@ swagger是一种动态的方式生成文档，方便之处是，写完代码，�
 ## 改造难度大
 我们在使用接口文档的后期，管理人员，测试人员等，都提出了一些文档产品不支持的需求。比如，接口参数规范，工作量统计，文档变化通知（hooks）等。swagger2本身是一个很完善的产品，内容很多，改造难度极大，基本上无法进行改造。采用rap2，有精力做定制开发的，fork一个分支进行开发。没有node技术栈的公司，从数据库层面做文章，另外开发一个java项目，连上数据库读取数据，也可以做到很多。[这篇文档](https://github.com/blackdog1987/rap2-delos/wiki/Rap2定制开发需求整理)里我列举了一些我认为基于rap还可以做的一些事情。
 
-# Swagger适用场景
-之前列举了几个swagger的缺点，其实都是针对较大的公司，做产品的公司的，如果是小公司小团队，或者做外包的同学可以发现，这些痛点他们都是不用操心的。当项目不用考虑得太长远，这些他们都不用操心。产品交付后无需长期维护，项目周期短，团队小，这几种情况下，swagger可能比rap更好用。
+## 用文档设计，而不是“补”文档
+另一个关于swagger和rap之间的“竞争”可能是关于文档的编写时间点的。很多人使用swagger的最大原因是”通过代码自动生成文档“。也就是说，很多情况下他们是先开发，开发完成以后再生成文档。而这是一种非常不好的实现。
+你应该总是先设计，后实现的。下文是[《Microservices Best Practices for Java》](https://www.redbooks.ibm.com/abstracts/sg248357.html) （译文：[《IBM红皮书：Java微服务最佳实践（译）》](http://blog.dogchao.cn/?p=146)）中提到的一段话：
+> 2.4.1 Top down or bottom up?    
+When creating a service from scratch, you can either define the APIs that you need first and write your code to fulfill the APIs, or write the code for the service first and derive your APIs from the implementation.
+In principle, the first option is always better. A microservice does not operate in isolation. Either it is calling something, or something is calling it. The interactions between services in a microservices architecture should be well defined and well documented. Concerning domain driven design, APIs are the known intersection points between bounded contexts.    
+As Alan Perlis says, “Everything should be built from the top down, except the first time.” When doing a proof of concept, you might be unclear about what APIs you are providing. In those early days, write something that works to help refine ideas about what it is that you are trying to build. However, after you have a better understanding of what your service needs to do, you should go back and refine the domain model and define the external APIs to match.
+
+大概翻译一下提到的内容：
+
+> 2.4.1 自下而上还是自上而下？    
+当从头开始创建服务时，你可以先写API文档后实现，或者反过来。原则上，先文档后实现是更好的方式。微服务不是孤立运行的。要么是调用别人，要么是被调用。在微服务架构中的服务之间的交互应该被很好地定义和文档化。关于域驱动设计，API文档是上下文之间的交汇点。    
+正如Alan Perlis所说，“除了刚开始的时候，一切都应该从上到下构建。”在进行POC时，你可能不清楚你提供的API。在这种早期阶段，写一些有助于改进你正在努力构建的想法的东西。但是，在你更好地理解了服务需要做什么之后，你应该回过头细化域模型，并定义要匹配的外部API。
