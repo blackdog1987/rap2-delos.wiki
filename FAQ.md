@@ -2,6 +2,8 @@
 404的问题不是rap2的问题，而是SPA应用的问题，终极原因自行百度，这里给出解决方案（linux部署，windows暂时不知道）。
 参考这个[nginx配置](https://github.com/blackdog1987/rap2-delos/wiki/Nginx配置)。注意里面备注了#404的地方。
 
+另外也可以使用 npm 的全局模块 [serve](https://www.npmjs.com/package/serve) 来解决这个问题，只需要执行时添加一个 -s 的命令行参数即可。 linux 下可执行命令 nohup serve ./build -p 8000 -s > /dev/null 2>&1 & 来启动，windows 也可以用  serve ./build -p 8000 -s 启动。亲测可以解决刷新 404 问题。
+
 # 没有编辑按钮、没有导入仓库按钮、看不到仓库和团队，等等
 rap2有一套权限机制。主要分为以下几种角色
 * 团队创建者。团队创建者拥有团队下属所有的仓库管理权限。拥有对成员的维护权限。只能有一名。修改团队创建者需要修改表：organizations.creatorId和organizations.ownerId。
